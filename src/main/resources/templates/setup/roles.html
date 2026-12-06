@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<!--/* Setup → Roles. The Setup shell is rendered by initSetupLayout(). */-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <th:block th:replace="~{fragments/layout :: head}"></th:block>
+  <script th:src="@{/lib/bootstrap-5.3.9/js/bootstrap.bundle.min.js}" defer></script>
+  <script type="module" th:src="@{/js/core/app.js}"></script>
+</head>
+<body class="app app--setup">
+  <a class="app-skip-link" href="#page-content">Skip to content</a>
+  <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+  <div class="app-main">
+    <header th:replace="~{fragments/layout :: header}"></header>
+
+    <main class="app-content" id="page-content" tabindex="-1"
+          th:data-page-module="@{/js/pages/setup/roles.js}" th:data-nav="'setup-roles'">
+      <nav class="app-breadcrumb" aria-label="Breadcrumb">
+        <a th:href="@{/setup}">Setup</a><span aria-hidden="true">/</span>
+        <span>Users &amp; Roles</span><span aria-hidden="true">/</span>
+        <span aria-current="page">Roles</span>
+      </nav>
+
+      <header class="app-page-header">
+        <div>
+          <h1 class="app-page-header__title">Roles</h1>
+          <p class="app-page-header__subtitle">Each account has one Setup role. It decides which pages of the software the account can reach and whether it can open Setup. These limits apply on top of the software roles. Changes apply on each user's next click.</p>
+        </div>
+      </header>
+
+      <div class="app-grid app-grid--1-2" id="roles-layout">
+        <section class="app-card app-role-list" aria-label="Setup roles">
+          <div class="d-flex align-items-center justify-content-between gap-2 mb-3">
+            <h2 class="app-card__title">Setup roles</h2>
+            <button class="btn btn-secondary btn-sm" type="button" id="add-role-btn">
+              <svg class="app-icon" aria-hidden="true"><use href="/icons/tabler-sprite.svg#plus"></use></svg>Add Role
+            </button>
+          </div>
+          <div class="app-role-list__items" id="role-list" role="list"></div>
+        </section>
+
+        <section class="app-card" aria-labelledby="role-title">
+          <div class="app-card__header">
+            <div>
+              <h2 class="app-card__title" id="role-title">Role</h2>
+              <p class="app-card__subtitle" id="role-subtitle"></p>
+            </div>
+            <div class="d-flex align-items-center gap-2">
+              <span id="role-badge"></span>
+              <button class="btn btn-secondary btn-sm" type="button" id="delete-role-btn" hidden>
+                <svg class="app-icon" aria-hidden="true"><use href="/icons/tabler-sprite.svg#trash"></use></svg>Delete
+              </button>
+            </div>
+          </div>
+          <div class="app-alert mb-4" id="role-notice" role="note" hidden>
+            <svg class="app-icon" aria-hidden="true"><use href="/icons/tabler-sprite.svg#info-circle"></use></svg>
+            <p id="role-notice-text"></p>
+          </div>
+          <div id="role-editor"></div>
+
+          <div class="app-action-bar" id="action-bar" hidden>
+            <span class="app-action-bar__status"><span class="app-action-bar__dot" aria-hidden="true"></span><span id="action-bar-text">Unsaved changes</span></span>
+            <div class="app-action-bar__buttons">
+              <button class="btn btn-secondary" type="button" id="discard-btn">Discard</button>
+              <button class="btn btn-primary" type="button" id="save-btn">
+                <svg class="app-icon" aria-hidden="true"><use href="/icons/tabler-sprite.svg#check"></use></svg>Save Role
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div th:replace="~{fragments/layout :: toastStack}"></div>
+</body>
+</html>

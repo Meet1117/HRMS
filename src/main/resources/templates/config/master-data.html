@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<!--/* One Config page (rendered by ConfigPageController for every /config/* URL). */-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <th:block th:replace="~{fragments/layout :: head}"></th:block>
+  <link rel="stylesheet" th:href="@{/css/tables.css}">
+  <script th:src="@{/lib/bootstrap-5.3.9/js/bootstrap.bundle.min.js}" defer></script>
+  <script type="module" th:src="@{/js/core/app.js}"></script>
+</head>
+<body class="app">
+  <a class="app-skip-link" href="#page-content">Skip to content</a>
+  <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+  <div class="app-main">
+    <header th:replace="~{fragments/layout :: header}"></header>
+
+    <main class="app-content" id="page-content" tabindex="-1" th:attr="data-config-page=${configPage}"
+          th:data-page-module="@{/js/pages/config/config-page.js}" th:data-nav="'config-' + ${configPage}">
+      <nav class="app-breadcrumb" aria-label="Breadcrumb">
+        <a th:href="@{/dashboard}">Home</a><span aria-hidden="true">/</span>
+        <span>Config</span><span aria-hidden="true">/</span>
+        <span aria-current="page" th:text="${pageTitle}">Branches</span>
+      </nav>
+
+      <header class="app-page-header">
+        <div>
+          <h1 class="app-page-header__title" th:text="${pageTitle}">Branches</h1>
+          <p class="app-page-header__subtitle" th:text="${pageSubtitle}"></p>
+        </div>
+      </header>
+
+      <div class="app-alert mb-4" id="config-readonly" role="note" hidden>
+        <svg class="app-icon" aria-hidden="true"><use href="/icons/tabler-sprite.svg#info-circle"></use></svg>
+        <p>You can view this list but not change it.</p>
+      </div>
+
+      <div id="config-table"></div>
+    </main>
+  </div>
+  <div th:replace="~{fragments/layout :: toastStack}"></div>
+</body>
+</html>

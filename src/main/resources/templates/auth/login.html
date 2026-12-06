@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <th:block th:replace="~{fragments/layout :: head}"></th:block>
+  <script type="module" th:src="@{/js/pages/auth/login.js}"></script>
+</head>
+<body>
+  <a class="app-skip-link" href="#login-form">Skip to sign-in form</a>
+
+  <main class="app-auth">
+    <section class="app-auth__form-side">
+      <div class="app-auth__form-wrap" id="login-card">
+        <div th:replace="~{fragments/layout :: authBrand}"></div>
+
+        <h1 class="app-auth__title">Welcome back 👋</h1>
+        <p class="app-auth__subtitle">Sign in to continue</p>
+
+        <div class="app-alert app-auth__notice" id="login-notice" role="status" hidden>
+          <svg class="app-icon" aria-hidden="true"><use href="/icons/tabler-sprite.svg#info-circle"></use></svg>
+          <p id="login-notice-text"></p>
+        </div>
+
+        <div class="app-alert app-alert--danger app-auth__notice" id="login-error" role="alert" hidden>
+          <svg class="app-icon" aria-hidden="true"><use href="/icons/tabler-sprite.svg#alert-triangle"></use></svg>
+          <p id="login-error-text"></p>
+        </div>
+
+        <form id="login-form" novalidate>
+          <div class="app-field">
+            <label class="form-label" for="login-username">Username<span class="app-field__required" aria-hidden="true">*</span></label>
+            <div class="app-input-group app-input-group--icon-left">
+              <svg class="app-icon" aria-hidden="true"><use href="/icons/tabler-sprite.svg#user"></use></svg>
+              <input class="form-control form-control-lg" type="text" id="login-username" name="username"
+                     autocomplete="username" maxlength="150" required autofocus
+                     data-required-message="Enter your username."
+                     aria-describedby="login-username-error">
+            </div>
+            <p class="app-field__error" id="login-username-error" hidden></p>
+          </div>
+
+          <div class="app-field">
+            <label class="form-label" for="login-password">Password<span class="app-field__required" aria-hidden="true">*</span></label>
+            <div class="app-input-group app-input-group--icon-left app-input-group--action-right">
+              <svg class="app-icon" aria-hidden="true"><use href="/icons/tabler-sprite.svg#lock"></use></svg>
+              <input class="form-control form-control-lg" type="password" id="login-password" name="password"
+                     autocomplete="current-password" maxlength="128" required
+                     data-required-message="Enter your password."
+                     aria-describedby="login-password-error">
+              <button class="app-icon-btn app-input-group__action" type="button" data-toggle-password="login-password"
+                      aria-label="Show password" aria-pressed="false">
+                <svg class="app-icon" aria-hidden="true"><use href="/icons/tabler-sprite.svg#eye"></use></svg>
+              </button>
+            </div>
+            <p class="app-field__error" id="login-password-error" hidden></p>
+          </div>
+
+          <div class="app-auth__options justify-content-end">
+            <a th:href="@{/forgot-password}" class="text-sm fw-medium" id="forgot-password-link">Forgot password?</a>
+          </div>
+
+          <button class="btn btn-primary btn-lg w-100 justify-content-center" type="submit" id="login-submit">Sign in</button>
+        </form>
+      </div>
+    </section>
+
+    <aside class="app-auth__panel" aria-hidden="true">
+      <svg class="app-icon app-icon--xl app-auth__quote-icon"><use href="/icons/tabler-sprite.svg#quote"></use></svg>
+      <p class="app-auth__quote">Great teams are built on great people.</p>
+      <div class="app-auth__tip">
+        <span class="app-avatar app-avatar--md app-avatar--c5">
+          <svg class="app-icon app-icon--md"><use href="/icons/tabler-sprite.svg#calendar-event"></use></svg>
+        </span>
+        <div>
+          <p class="text-xs text-secondary-color">Tip</p>
+          <p class="fw-semibold text-primary-strong">Sign in with the username you were given and your password.</p>
+        </div>
+      </div>
+    </aside>
+  </main>
+
+  <div th:replace="~{fragments/layout :: toastStack}"></div>
+</body>
+</html>

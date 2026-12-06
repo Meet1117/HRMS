@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<!--/*
+  Shared page pieces (Thymeleaf fragments). Pages include them with
+    <th:block th:replace="~{fragments/layout :: head}"></th:block>
+  Page controllers put "pageTitle" in the model; it becomes "<pageTitle> | HRMS".
+  The sidebar and header are empty placeholders – js/core/layout.js renders them.
+  Every page gets the light/dark theme from the head fragment (js/core/theme-init.js + theme.js).
+*/-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <th:block th:fragment="head">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title th:text="${pageTitle} + ' | HRMS'">HRMS</title>
+  <link rel="icon" th:href="@{/icons/favicon.svg}" type="image/svg+xml">
+  <!--/* Applies the saved light/dark theme before first paint; theme.js wires the toggle buttons */-->
+  <script th:src="@{/js/core/theme-init.js}"></script>
+  <script type="module" th:src="@{/js/core/theme.js}"></script>
+  <link rel="stylesheet" th:href="@{/css/app.css}">
+  </th:block>
+</head>
+<body>
+  <!--/* Brand block at the top of the sign-in pages */-->
+  <div class="app-auth__brand" th:fragment="authBrand">
+    <span class="app-sidebar__logo">
+      <svg class="app-icon app-icon--md" aria-hidden="true"><use href="/icons/tabler-sprite.svg#hexagon-letter-h"></use></svg>
+    </span>
+    Company HRMS
+    <button class="app-icon-btn app-theme-toggle" type="button" data-theme-toggle
+            aria-label="Dark mode" aria-pressed="false">
+      <svg class="app-icon app-theme-toggle__moon" aria-hidden="true"><use href="/icons/tabler-sprite.svg#moon"></use></svg>
+      <svg class="app-icon app-theme-toggle__sun" aria-hidden="true"><use href="/icons/tabler-sprite.svg#sun"></use></svg>
+    </button>
+  </div>
+
+  <!--/* App shell (pages with the sidebar) */-->
+  <aside class="app-sidebar" id="app-sidebar" th:fragment="sidebar"><!-- rendered by layout.js --></aside>
+  <header class="app-header" id="app-header" th:fragment="header"><!-- rendered by layout.js --></header>
+
+  <div class="app-toast-stack" id="toast-stack" aria-live="polite" th:fragment="toastStack"></div>
+</body>
+</html>

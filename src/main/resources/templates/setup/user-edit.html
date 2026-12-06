@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<!--/* Setup → Users → Add user / Edit user (one account). Filled by js/pages/setup/user-edit.js. */-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <th:block th:replace="~{fragments/layout :: head}"></th:block>
+  <script th:src="@{/lib/bootstrap-5.3.9/js/bootstrap.bundle.min.js}" defer></script>
+  <script type="module" th:src="@{/js/core/app.js}"></script>
+</head>
+<body class="app app--setup">
+  <a class="app-skip-link" href="#page-content">Skip to content</a>
+  <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+  <div class="app-main">
+    <header th:replace="~{fragments/layout :: header}"></header>
+
+    <main class="app-content" id="page-content" tabindex="-1" th:attr="data-user-id=${userId}"
+          th:data-page-module="@{/js/pages/setup/user-edit.js}" th:data-nav="'setup-users'">
+      <nav class="app-breadcrumb" aria-label="Breadcrumb">
+        <a th:href="@{/setup}">Setup</a><span aria-hidden="true">/</span>
+        <a th:href="@{/setup/users}">Users</a><span aria-hidden="true">/</span>
+        <span aria-current="page" id="user-crumb" th:text="${userId == 'new'} ? 'Add user' : 'Edit user'">Edit user</span>
+      </nav>
+
+      <header class="app-page-header">
+        <div>
+          <h1 class="app-page-header__title" id="user-title" th:text="${userId == 'new'} ? 'Add user' : 'Edit user'">Edit user</h1>
+          <p class="app-page-header__subtitle" id="user-subtitle"
+             th:text="${userId == 'new'} ? 'They get an email with a link to choose their password.' : ''"></p>
+        </div>
+        <div class="app-page-header__actions">
+          <a class="btn btn-secondary" th:href="@{/setup/users}">
+            <svg class="app-icon" aria-hidden="true"><use href="/icons/tabler-sprite.svg#arrow-left"></use></svg>All users
+          </a>
+        </div>
+      </header>
+
+      <div id="user-edit"></div>
+    </main>
+  </div>
+  <div th:replace="~{fragments/layout :: toastStack}"></div>
+</body>
+</html>

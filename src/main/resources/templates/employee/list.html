@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<!--/* Employees: the employee master list. Filled by js/pages/employee/list.js. */-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <th:block th:replace="~{fragments/layout :: head}"></th:block>
+  <link rel="stylesheet" th:href="@{/css/tables.css}">
+  <script th:src="@{/lib/bootstrap-5.3.9/js/bootstrap.bundle.min.js}" defer></script>
+  <script type="module" th:src="@{/js/core/app.js}"></script>
+</head>
+<body class="app">
+  <a class="app-skip-link" href="#page-content">Skip to content</a>
+  <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+  <div class="app-main">
+    <header th:replace="~{fragments/layout :: header}"></header>
+
+    <main class="app-content" id="page-content" tabindex="-1"
+          th:data-page-module="@{/js/pages/employee/list.js}" th:data-nav="'employees'">
+      <nav class="app-breadcrumb" aria-label="Breadcrumb">
+        <a th:href="@{/dashboard}">Home</a><span aria-hidden="true">/</span>
+        <span aria-current="page">Employees</span>
+      </nav>
+
+      <header class="app-page-header">
+        <div>
+          <h1 class="app-page-header__title">Employees</h1>
+          <p class="app-page-header__subtitle">Everyone on the payroll – click a name to see or edit the full record.</p>
+        </div>
+        <div class="app-page-header__actions" id="employee-actions"></div>
+      </header>
+
+      <div id="employees-table"></div>
+    </main>
+  </div>
+  <div th:replace="~{fragments/layout :: toastStack}"></div>
+</body>
+</html>

@@ -1,0 +1,10 @@
+package com.meetech.hrms.common.setting;
+
+import java.util.Optional;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+
+public interface AppSettingRepository extends JpaRepository<AppSetting, Long> {
+
+    Optional<AppSetting> findBySettingKey(String settingKey);
+}

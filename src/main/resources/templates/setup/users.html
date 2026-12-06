@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<!--/* Setup → Users. The Setup shell is rendered by initSetupLayout(). */-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <th:block th:replace="~{fragments/layout :: head}"></th:block>
+  <link rel="stylesheet" th:href="@{/css/tables.css}">
+  <script th:src="@{/lib/bootstrap-5.3.9/js/bootstrap.bundle.min.js}" defer></script>
+  <script type="module" th:src="@{/js/core/app.js}"></script>
+</head>
+<body class="app app--setup">
+  <a class="app-skip-link" href="#page-content">Skip to content</a>
+  <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+  <div class="app-main">
+    <header th:replace="~{fragments/layout :: header}"></header>
+
+    <main class="app-content" id="page-content" tabindex="-1"
+          th:data-page-module="@{/js/pages/setup/users.js}" th:data-nav="'setup-users'">
+      <nav class="app-breadcrumb" aria-label="Breadcrumb">
+        <a th:href="@{/setup}">Setup</a><span aria-hidden="true">/</span>
+        <span>Users &amp; Roles</span><span aria-hidden="true">/</span>
+        <span aria-current="page">Users</span>
+      </nav>
+
+      <header class="app-page-header">
+        <div>
+          <h1 class="app-page-header__title">Users</h1>
+          <p class="app-page-header__subtitle">Accounts that can sign in – their Setup role (which pages and Setup) and software roles (what they can do).</p>
+        </div>
+      </header>
+
+      <div id="users-table"></div>
+    </main>
+  </div>
+  <div th:replace="~{fragments/layout :: toastStack}"></div>
+</body>
+</html>

@@ -115,14 +115,26 @@ Each user has:
 ### 3.4 Data scopes
 `SELF` · `TEAM` (reporting tree) · `DEPARTMENT` · `BRANCH` · `ALL`
 
+### 3.5 Setup roles – the second layer (built Dec 2026)
+Every **user account** also has exactly **one Setup role** (Administrator, Standard User, or a custom role made in Setup → Roles):
+- **Can open Setup** (a checkbox per Setup role) – Setup is the separate area for the highest authority / developers: Company, Users, Roles.
+- **Which pages the account may reach** – the **ceiling**. Effective permissions = software-role permissions *whose page the Setup role allows* (+ `setup.access`). Setup has the higher priority: a page blocked there stays blocked whatever the software roles (incl. Super Admin) say.
+- **Administrator** always has every page (incl. future ones) and Setup; it can't be edited. **Standard User** (default for new accounts) has every page, no Setup.
+- Software roles (§3.2) still decide *actions and data scope* inside the allowed pages; they are edited in the software (Admin → Roles & Permissions) and assigned to accounts in Setup → Users.
+- Lock-out guards: nobody changes their own roles or removes Setup from their own Setup role; the last active Super Admin and the last active account with Setup access are protected.
+
 ---
 
 ## 4. Module Details – How Each Module Works
 
 ### 4.1 Foundation Modules (invisible but essential)
 
-**Company Setup**
-- Company profile (name, logo, address, PAN, TAN, GSTIN, PF/ESI registration numbers)
+**Setup area** (header button "Setup", only with `setup.access`; own dark sidebar)
+- **Company** – company profile (name, logo, address, PAN, TAN, GSTIN, PF/ESI registration numbers)
+- **Users** – every user account: first/last name, email (invitations & password links), username (sign-in), contact no., one Setup role, software roles; activate/deactivate, unlock, resend invitation
+- **Roles** – Setup roles: name, "Can open Setup", allowed pages (see §3.5)
+
+**Config menu** (software sidebar → Admin → Config; one page and one view/manage permission pair each)
 - Branches, Departments (with sub-departments), Designations, Grades, Employment Types
 - Shifts and Weekly-off rules
 - Financial year (April–March)
@@ -518,11 +530,14 @@ hrms/
     │       ├── application-dev.yml
     │       ├── application-prod.yml
     │       ├── db/migration/           # Flyway: V1__init.sql, V2__..., etc.
-    │       ├── templates/email/        # Thymeleaf email templates
-    │       └── static/                 # FRONTEND
-    │           ├── index.html          # redirect to login/dashboard
-    │           ├── login.html
-    │           ├── dashboard.html
+    │       ├── templates/              # Thymeleaf: pages (rendered by *PageController, clean URLs) + emails
+    │       │   ├── fragments/          # layout.html – shared head, sidebar/header placeholders, toasts
+    │       │   ├── auth/               # login.html, forgot-password.html, reset-password.html, change-password.html
+    │       │   ├── dashboard/          # dashboard.html  →  /dashboard
+    │       │   ├── employees/          # list.html, form.html, view.html  →  /employees, …
+    │       │   ├── settings/           # company-setup.html, roles.html  →  /settings/…
+    │       │   └── email/              # email templates
+    │       └── static/                 # FRONTEND assets (no pages)
     │           ├── css/
     │           │   ├── variables.css   # colors, spacing, fonts
     │           │   ├── base.css
@@ -531,11 +546,6 @@ hrms/
     │           ├── js/
     │           │   ├── core/           # api.js, auth.js, layout.js, table.js, form.js, ui.js, utils.js
     │           │   └── pages/          # one JS file per page
-    │           ├── pages/
-    │           │   ├── employees/      # list.html, form.html, view.html
-    │           │   ├── attendance/
-    │           │   ├── leave/
-    │           │   └── settings/
     │           ├── lib/                # third-party libs (Chart.js, FullCalendar, ...)
     │           └── images/
     └── test/java/com/company/hrms/     # unit + integration tests
@@ -545,6 +555,7 @@ hrms/
 ```
 leave/
 ├── controller/   LeaveController.java          # REST endpoints
+│                 LeavePageController.java      # @Controller: renders the leave pages (no logic)
 ├── service/      LeaveService.java             # business logic
 ├── repository/   LeaveRequestRepository.java   # Spring Data JPA
 ├── entity/       LeaveType.java, LeaveRequest.java, LeaveBalance.java
@@ -662,7 +673,7 @@ Holidays ──► Attendance ──► Leave
 - **Done when:** app runs locally, connects to PostgreSQL, Flyway runs, a blank dashboard page loads
 
 #### Step 1 – Login & User Accounts (1–2 weeks)
-- Login (email/employee code + password, BCrypt hashing)
+- Login (**username** + password only, BCrypt hashing; exception: the first admin's email `HRMS_ADMIN_EMAIL` also signs in the built-in Super Admin). The email is only where invitations, password links and OTPs go – several accounts may share one email (one person can hold several accounts).
 - Logout, session timeout, account lock after 5 failed attempts
 - Forgot password → email reset link → reset password
 - Change password, force change on first login
@@ -680,13 +691,19 @@ Holidays ──► Attendance ──► Leave
 - CRUD screens: Company, Branches, Departments, Designations, Grades, Employment Types, **Shifts (Day & Night)**, Weekly-off rules
 - **Done when:** HR sets up full company structure from the UI
 
+#### Setup & Config (inserted Dec 2026, before Step 4 finishes) ✔
+- Config menu: 7 separate master pages with their own permissions (V008)
+- Setup roles + page ceiling + Setup area with Company, Users, Roles (V009, V010)
+- Employee "Assign User": employee records point at an existing account by username
+
 #### Step 4 – Employee Master (2–3 weeks) ⭐ most important
 - Add/Edit employee with tabs (Personal, Job, Contact, Bank, Statutory, Education, Experience, Family, Emergency, Documents)
-- Auto-create login + welcome email with credentials
+- **Assign User** field: username of an account created in Setup → Users (no automatic login; the account's welcome email lets the person choose a password). An employee who exits has the account deactivated.
 - **Bulk Excel import (Apache POI)** with row-wise errors
 - Employee list: search, filters, Excel export
 - Job history with effective dates
 - **Done when:** all ~200 real employees are loaded with correct managers and shifts
+- **Built (06-Dec-2026):** list + Add + employee page (Overview · Personal · Contact & Address · Job & history · Bank & IDs · Emergency · Background · HR notes), Exit / Re-join (switches the user account off / on), Excel export, Excel import (template with drop-downs; check report by row/column; nothing saved unless every row is valid; new employees only; managers by employee code, also within the file). Education / Experience / Family / Documents tabs: later (Documents needs the file module).
 
 #### Step 5 – Audit Log & Notifications (1 week)
 - Audit log via JPA entity listener / Hibernate Envers / AOP – automatic for all modules

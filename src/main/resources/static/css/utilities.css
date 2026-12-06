@@ -1,0 +1,35 @@
+/* =============================================================================
+   utilities.css – small single-purpose helpers. Bootstrap utilities (d-flex, gap-2,
+   mb-4 …) are also available for layout spacing.
+   ============================================================================= */
+.text-primary-strong { color: var(--text-primary) !important; }
+.text-body-color     { color: var(--text-body) !important; }
+.text-secondary-color { color: var(--text-secondary) !important; }
+.text-success { color: var(--color-success) !important; }
+.text-warning { color: var(--color-warning) !important; }
+.text-danger  { color: var(--color-danger) !important; }
+.text-info    { color: var(--color-info) !important; }
+
+.text-xs   { font-size: var(--text-xs) !important; line-height: var(--leading-xs); }
+.text-sm   { font-size: var(--text-sm) !important; line-height: var(--leading-sm); }
+.text-base { font-size: var(--text-base) !important; }
+.text-lg   { font-size: var(--text-lg) !important; line-height: var(--leading-lg); }
+
+.fw-medium   { font-weight: var(--weight-medium) !important; }
+.fw-semibold { font-weight: var(--weight-semibold) !important; }
+
+.tabular-nums { font-variant-numeric: tabular-nums; }
+.font-mono    { font-family: var(--font-mono); }
+
+.truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.stack   { display: flex; flex-direction: column; gap: var(--space-4); }
+.cluster { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
+
+.min-w-0 { min-width: 0; }
+
+.is-hidden { display: none !important; }

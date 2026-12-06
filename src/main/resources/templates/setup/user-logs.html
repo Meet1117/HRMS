@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<!--/* Setup → User Logs: every sign-in attempt. Filled by js/pages/setup/user-logs.js. */-->
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <th:block th:replace="~{fragments/layout :: head}"></th:block>
+  <link rel="stylesheet" th:href="@{/css/tables.css}">
+  <script th:src="@{/lib/bootstrap-5.3.9/js/bootstrap.bundle.min.js}" defer></script>
+  <script type="module" th:src="@{/js/core/app.js}"></script>
+</head>
+<body class="app app--setup">
+  <a class="app-skip-link" href="#page-content">Skip to content</a>
+  <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+  <div class="app-main">
+    <header th:replace="~{fragments/layout :: header}"></header>
+
+    <main class="app-content" id="page-content" tabindex="-1"
+          th:data-page-module="@{/js/pages/setup/user-logs.js}" th:data-nav="'setup-user-logs'">
+      <nav class="app-breadcrumb" aria-label="Breadcrumb">
+        <a th:href="@{/setup}">Setup</a><span aria-hidden="true">/</span>
+        <span>Users &amp; Roles</span><span aria-hidden="true">/</span>
+        <span aria-current="page">User Logs</span>
+      </nav>
+
+      <header class="app-page-header">
+        <div>
+          <h1 class="app-page-header__title">User Logs</h1>
+          <p class="app-page-header__subtitle">Every sign-in attempt – successful or refused – with the time, IP address and browser.</p>
+        </div>
+      </header>
+
+      <div class="app-alert mb-4" id="logs-filter" role="status" hidden>
+        <svg class="app-icon" aria-hidden="true"><use href="/icons/tabler-sprite.svg#info-circle"></use></svg>
+        <p id="logs-filter-text"></p>
+      </div>
+      <div id="logs-table"></div>
+    </main>
+  </div>
+  <div th:replace="~{fragments/layout :: toastStack}"></div>
+</body>
+</html>

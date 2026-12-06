@@ -1,0 +1,45 @@
+# Local development. Values are read from environment variables or from a local `.env`
+# file in the project root (copy .env.example to .env; .env is git-ignored).
+
+spring:
+  config:
+    import: optional:file:.env[.properties]
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USERNAME}
+    password: ${DB_PASSWORD}
+  flyway:
+    locations: classpath:db/migration,classpath:db/dev   # db/dev = dev-only test users
+  # Default: Mailpit catches every email (docker compose up -d mailpit) – read them at http://localhost:8025.
+  # Real inboxes: set the MAIL_* values in .env (see .env.example, e.g. Gmail with an App Password).
+  mail:
+    host: ${MAIL_HOST:localhost}
+    port: ${MAIL_PORT:1025}
+    username: ${MAIL_USERNAME:}      # empty = no login (Mailpit)
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail.smtp.auth: ${MAIL_SMTP_AUTH:false}
+      mail.smtp.starttls.enable: ${MAIL_SMTP_STARTTLS:false}
+      mail.smtp.starttls.required: ${MAIL_SMTP_STARTTLS:false}
+      mail.smtp.connectiontimeout: 10000   # ms – a slow mail server must not hang the email thread
+      mail.smtp.timeout: 10000
+      mail.smtp.writetimeout: 10000
+  jpa:
+    properties:
+      hibernate:
+        generate_statistics: false   # set true when hunting N+1 queries
+
+management:
+  endpoint:
+    health:
+      show-details: always
+
+springdoc:
+  api-docs:
+    enabled: true
+  swagger-ui:
+    enabled: true
+
+logging:
+  level:
+    com.meetech.hrms: DEBUG

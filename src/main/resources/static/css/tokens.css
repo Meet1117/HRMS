@@ -1,0 +1,312 @@
+/* =============================================================================
+   tokens.css – ALL design tokens (HRMS_UI_UX_Design_System.md §23.2).
+   Components use ONLY these variables – never hard-coded colors or sizes.
+   ============================================================================= */
+:root {
+  /* ---------- Brand ---------- */
+  --color-primary-50:  #EEF2FF;
+  --color-primary-100: #E0E7FF;
+  --color-primary-200: #C7D2FE;
+  --color-primary-300: #A5B4FC;
+  --color-primary-400: #818CF8;
+  --color-primary-500: #6366F1;
+  --color-primary-600: #4F46E5;
+  --color-primary-700: #4338CA;
+  --color-primary-800: #3730A3;
+  --color-primary-900: #312E81;
+  --color-primary-rgb: 79, 70, 229;   /* primary-600 as r, g, b – for rgba() glows and focus rings */
+
+  /* ---------- Neutrals ---------- */
+  --color-gray-0:   #FFFFFF;
+  --color-gray-50:  #F8FAFC;
+  --color-gray-100: #F1F5F9;
+  --color-gray-200: #E2E8F0;
+  --color-gray-300: #CBD5E1;
+  --color-gray-400: #94A3B8;
+  --color-gray-500: #64748B;
+  --color-gray-600: #475569;
+  --color-gray-700: #334155;
+  --color-gray-800: #1E293B;
+  --color-gray-900: #0F172A;
+
+  /* ---------- Semantic ---------- */
+  --color-success: #16A34A;  --color-success-soft: #DCFCE7;
+  --color-warning: #D97706;  --color-warning-soft: #FEF3C7;
+  --color-danger:  #DC2626;  --color-danger-soft:  #FEE2E2;
+  --color-info:    #0284C7;  --color-info-soft:    #E0F2FE;
+
+  /* ---------- HR status ---------- */
+  --status-present: #16A34A;
+  --status-absent:  #DC2626;
+  --status-leave:   #0284C7;
+  --status-halfday: #D97706;
+  --status-late:    #EA580C;
+  --status-holiday: #7C3AED;
+  --status-weekoff: #64748B;
+  --status-wfh:     #0D9488;
+
+  /* ---------- Surfaces (semantic aliases – use these in components) ---------- */
+  --bg-app:        var(--color-gray-50);
+  --bg-surface:    var(--color-gray-0);
+  --bg-subtle:     var(--color-gray-100);
+  --border-color:  var(--color-gray-200);
+  --text-primary:  var(--color-gray-900);
+  --text-body:     var(--color-gray-700);
+  --text-secondary:var(--color-gray-500);
+  --text-disabled: var(--color-gray-400);
+  /* Additions for dark mode (§20): raised = dropdowns, dialogs, drawers, toasts */
+  --bg-raised:       var(--color-gray-0);
+  --bg-raised-hover: var(--color-gray-100);
+  --text-on-accent:  var(--color-gray-0);   /* text on solid primary / danger fills */
+  --tooltip-bg:      var(--color-gray-800);
+
+  /* ---------- Typography ---------- */
+  --font-sans: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --text-xs: 0.75rem;     /* 12px */
+  --text-sm: 0.8125rem;   /* 13px */
+  --text-base: 0.875rem;  /* 14px */
+  --text-lg: 1rem;        /* 16px */
+  --text-h3: 1rem;        /* 16px */
+  --text-h2: 1.25rem;     /* 20px */
+  --text-h1: 1.5rem;      /* 24px */
+  --text-stat: 1.75rem;   /* 28px */
+  --text-display: 1.875rem; /* 30px */
+  --weight-regular: 400;
+  --weight-medium: 500;
+  --weight-semibold: 600;
+  --weight-bold: 700;
+
+  /* ---------- Spacing (4px grid) ---------- */
+  --space-0: 0;
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-16: 64px;
+
+  /* ---------- Sizes ---------- */
+  --header-height: 64px;
+  --sidebar-width: 260px;
+  --sidebar-width-collapsed: 72px;
+  --content-max-width: 1440px;
+  --control-height-sm: 32px;
+  --control-height: 40px;
+  --control-height-lg: 48px;
+  --row-height: 52px;
+  --icon-sm: 16px;
+  --icon-md: 20px;
+  --icon-lg: 24px;
+
+  /* ---------- Radius ---------- */
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+  --radius-full: 9999px;
+
+  /* ---------- Shadows ---------- */
+  --shadow-xs: 0 1px 2px rgba(15, 23, 42, .05);
+  --shadow-sm: 0 1px 3px rgba(15, 23, 42, .08), 0 1px 2px rgba(15, 23, 42, .04);
+  --shadow-md: 0 4px 12px rgba(15, 23, 42, .08);
+  --shadow-lg: 0 12px 24px rgba(15, 23, 42, .10);
+  --shadow-xl: 0 24px 48px rgba(15, 23, 42, .16);
+  --focus-ring: 0 0 0 3px rgba(var(--color-primary-rgb), .20);
+
+  /* ---------- Motion ---------- */
+  --duration-instant: 100ms;
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-slow: 300ms;
+  --duration-slower: 600ms;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in: cubic-bezier(0.7, 0, 0.84, 0);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* ---------- Z-index ---------- */
+  --z-sticky: 100;
+  --z-sidebar: 200;
+  --z-header: 300;
+  --z-dropdown: 1000;
+  --z-drawer: 1040;
+  --z-modal: 1055;
+  --z-toast: 1090;
+  --z-tooltip: 1100;
+
+  /* =========================================================================
+     Additions – values defined in the design-system tables (§3–§6, §10) that
+     the §23.2 snippet does not list. Same values, just made into tokens.
+     ========================================================================= */
+
+  /* Line heights (§4.2 type scale) */
+  --leading-xs: 16px;
+  --leading-sm: 18px;
+  --leading-base: 20px;
+  --leading-lg: 24px;
+  --leading-h2: 28px;
+  --leading-h1: 32px;
+  --leading-stat: 36px;
+  --leading-display: 38px;
+  --letter-spacing-caps: 0.04em;
+  --letter-spacing-group: 0.06em;
+
+  /* Semantic borders (§3.3) */
+  --color-success-border: #86EFAC;
+  --color-warning-border: #FCD34D;
+  --color-danger-border:  #FCA5A5;
+  --color-info-border:    #7DD3FC;
+
+  /* Soft backgrounds for HR status badges (§3.4, §10.3) */
+  --status-late-soft:    #FFEDD5;
+  --status-holiday-soft: #EDE9FE;
+  --status-weekoff-soft: var(--color-gray-100);
+  --status-wfh-soft:     #CCFBF1;
+
+  /* Chart palette, in order (§3.5) */
+  --chart-1: #4F46E5;
+  --chart-2: #14B8A6;
+  --chart-3: #F59E0B;
+  --chart-4: #F43F5E;
+  --chart-5: #0EA5E9;
+  --chart-6: #8B5CF6;
+  --chart-7: #84CC16;
+  --chart-8: #64748B;
+
+  /* Icon & avatar sizes (§5.4) */
+  --icon-xs: 14px;
+  --icon-xl: 48px;
+  --avatar-xs: 24px;
+  --avatar-sm: 32px;
+  --avatar-md: 40px;
+  --avatar-lg: 64px;
+  --avatar-xl: 96px;
+
+  /* Small fixed sizes from component specs (§8.2, §10.3, §13.2, §14.1) */
+  --badge-height: 22px;
+  --badge-dot: 6px;
+  --indicator-width: 3px;
+  --border-accent: 4px;
+  --toast-width: 360px;
+  --bell-panel-width: 400px;
+  --bell-count-size: 18px;
+  --search-width: 360px;
+  --modal-width-sm: 400px;
+  --modal-width-md: 560px;
+  --progress-height: 8px;
+  --checkbox-size: 16px;
+  --dropdown-item-height: 36px;
+  --checklist-col-min: 180px;   /* password rules: 2 columns in a 400px card, 1 on small phones */
+  --drawer-width-form: 480px;   /* §5.2 drawer widths */
+  --drawer-width-details: 640px;
+  --hairline: 1px;
+  --nudge: 2px;             /* 2px fine-tuning (sidebar item margin §8.2, avatar ring §10.6) */
+
+  /* Error focus ring (§10.2 – red focus ring) */
+  --focus-ring-danger: 0 0 0 3px rgba(220, 38, 38, .20);
+
+  /* Overlay backdrop (§15.2 – black 40%) */
+  --backdrop: rgba(15, 23, 42, .40);
+
+  /* z-index base layer (§6.4) */
+  --z-base: 1;
+
+  /* Setup area sidebar – dark in BOTH themes so the admin area is unmistakable */
+  --setup-sidebar-bg:          #0F172A;
+  --setup-sidebar-border:      #1E293B;
+  --setup-sidebar-text:        #CBD5E1;
+  --setup-sidebar-strong:      #F8FAFC;
+  --setup-sidebar-hover:       rgba(148, 163, 184, .12);
+  --setup-sidebar-active-bg:   rgba(129, 140, 248, .20);
+  --setup-sidebar-active-text: #C7D2FE;
+  --setup-accent:              #818CF8;
+}
+
+/* =============================================================================
+   Dark theme (§20) – <html data-theme="dark" data-bs-theme="dark">, set by js/core/theme-init.js.
+   Only token VALUES change here; components keep using the same variables.
+   The gray and primary ramps are re-mapped so 50 = "softest" and 900 = "strongest" still
+   holds against a dark background (e.g. gray-700 label text becomes light gray).
+   ============================================================================= */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  /* Brand (§20: primary #818CF8, soft bg rgba(99,102,241,.15)) */
+  --color-primary-rgb: 129, 140, 248;
+  --color-primary-50:  rgba(99, 102, 241, .15);
+  --color-primary-100: rgba(99, 102, 241, .25);
+  --color-primary-200: rgba(99, 102, 241, .35);
+  --color-primary-300: #4338CA;
+  --color-primary-400: #818CF8;
+  --color-primary-500: #6366F1;
+  --color-primary-600: #818CF8;
+  --color-primary-700: #A5B4FC;
+  --color-primary-800: #C7D2FE;
+  --color-primary-900: #E0E7FF;
+
+  /* Neutrals – reversed ramp (gray-0 stays white: it is only used as "white") */
+  --color-gray-50:  #172033;
+  --color-gray-100: #1F2937;
+  --color-gray-200: #273449;
+  --color-gray-300: #334155;
+  --color-gray-400: #475569;
+  --color-gray-500: #64748B;
+  --color-gray-600: #94A3B8;
+  --color-gray-700: #CBD5E1;
+  --color-gray-800: #E2E8F0;
+  --color-gray-900: #F1F5F9;
+
+  /* Semantic – lighter text colours, translucent soft backgrounds */
+  --color-success: #4ADE80;  --color-success-soft: rgba(34, 197, 94, .15);
+  --color-warning: #FBBF24;  --color-warning-soft: rgba(245, 158, 11, .15);
+  --color-danger:  #F87171;  --color-danger-soft:  rgba(239, 68, 68, .15);
+  --color-info:    #38BDF8;  --color-info-soft:    rgba(14, 165, 233, .15);
+  --color-success-border: rgba(34, 197, 94, .40);
+  --color-warning-border: rgba(245, 158, 11, .40);
+  --color-danger-border:  rgba(239, 68, 68, .40);
+  --color-info-border:    rgba(14, 165, 233, .40);
+
+  /* HR status */
+  --status-present: #4ADE80;
+  --status-absent:  #F87171;
+  --status-leave:   #38BDF8;
+  --status-halfday: #FBBF24;
+  --status-late:    #FB923C;
+  --status-holiday: #A78BFA;
+  --status-weekoff: #94A3B8;
+  --status-wfh:     #2DD4BF;
+  --status-late-soft:    rgba(249, 115, 22, .15);
+  --status-holiday-soft: rgba(139, 92, 246, .15);
+  --status-wfh-soft:     rgba(20, 184, 166, .15);
+
+  /* Surfaces & text (§20 table) */
+  --bg-app:           #0B1120;
+  --bg-surface:       #111827;
+  --bg-subtle:        #1F2937;
+  --bg-raised:        #1F2937;
+  --bg-raised-hover:  #273449;
+  --border-color:     #273449;
+  --text-primary:     #F1F5F9;
+  --text-body:        #CBD5E1;
+  --text-secondary:   #94A3B8;
+  --text-disabled:    #64748B;
+  --text-on-accent:   #0B1120;   /* dark text on the light-indigo / light-red fills: ≥ 4.5:1 */
+  --tooltip-bg:       #334155;
+
+  /* Shadows read as depth on dark only when they are darker and stronger */
+  --shadow-xs: 0 1px 2px rgba(0, 0, 0, .30);
+  --shadow-sm: 0 1px 3px rgba(0, 0, 0, .40), 0 1px 2px rgba(0, 0, 0, .30);
+  --shadow-md: 0 4px 12px rgba(0, 0, 0, .40);
+  --shadow-lg: 0 12px 24px rgba(0, 0, 0, .45);
+  --shadow-xl: 0 24px 48px rgba(0, 0, 0, .55);
+  --focus-ring-danger: 0 0 0 3px rgba(248, 113, 113, .30);
+  --backdrop: rgba(2, 6, 23, .65);
+
+  --setup-sidebar-bg:     #020617;   /* a step darker than the dark app background */
+  --setup-sidebar-border: #1E293B;
+}

@@ -1,0 +1,62 @@
+# HRMS – local stack.
+#   docker compose up -d db mailpit               → PostgreSQL + dev mail catcher (for ./mvnw spring-boot:run)
+#   docker compose --profile app up -d --build    → PostgreSQL + the app container (prod profile)
+# Values come from .env (copy .env.example → .env). Keep the postgres image in sync with
+# TestcontainersConfiguration.POSTGRES_IMAGE.
+name: hrms
+
+services:
+  db:
+    image: postgres:18-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${DB_NAME:-hrms}
+      POSTGRES_USER: ${DB_USERNAME:?Set DB_USERNAME in .env}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?Set DB_PASSWORD in .env}
+      TZ: UTC
+    ports:
+      - "127.0.0.1:${DB_PORT:-5432}:5432"   # bound to localhost only, never exposed publicly
+    volumes:
+      - hrms-db-data:/var/lib/postgresql    # PostgreSQL 18+ data layout
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  # Dev only: catches every email the app sends (nothing leaves your machine).
+  # SMTP on localhost:1025, web inbox at http://localhost:8025
+  mailpit:
+    image: axllent/mailpit:v1.34.1
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:1025:1025"
+      - "127.0.0.1:8025:8025"
+
+  app:
+    profiles: ["app"]
+    build: .
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      DB_URL: jdbc:postgresql://db:5432/${DB_NAME:-hrms}
+      DB_USERNAME: ${DB_USERNAME}
+      DB_PASSWORD: ${DB_PASSWORD}
+      # Required for the app container: set all MAIL_* and HRMS_BASE_URL in .env
+      MAIL_HOST: ${MAIL_HOST:-}
+      MAIL_PORT: ${MAIL_PORT:-}
+      MAIL_USERNAME: ${MAIL_USERNAME:-}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+      MAIL_FROM: ${MAIL_FROM:-}
+      HRMS_BASE_URL: ${HRMS_BASE_URL:-}
+      HRMS_ADMIN_EMAIL: ${HRMS_ADMIN_EMAIL:-}
+      HRMS_ADMIN_INITIAL_PASSWORD: ${HRMS_ADMIN_INITIAL_PASSWORD:-}
+      HRMS_ENCRYPTION_KEY: ${HRMS_ENCRYPTION_KEY:-}       # required – the app refuses to start without it
+    ports:
+      - "127.0.0.1:8080:8080"               # Nginx (HTTPS) sits in front in production
+
+volumes:
+  hrms-db-data:

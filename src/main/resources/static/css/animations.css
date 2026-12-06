@@ -1,0 +1,54 @@
+/* =============================================================================
+   animations.css – keyframes + animation utility classes (§16, §23.4).
+   Only transform/opacity are animated. Reduced-motion handling lives in base.css.
+   ============================================================================= */
+@keyframes fade-up      { from { opacity: 0; transform: translateY(8px); }  to { opacity: 1; transform: none; } }
+@keyframes scale-in     { from { opacity: 0; transform: scale(.96); }       to { opacity: 1; transform: none; } }
+@keyframes slide-in-right { from { opacity: 0; transform: translateX(24px); } to { opacity: 1; transform: none; } }
+@keyframes pop          { 0% { transform: scale(0); } 70% { transform: scale(1.15); } 100% { transform: scale(1); } }
+@keyframes bell-shake   { 0%,100% { transform: rotate(0); } 20% { transform: rotate(12deg); } 40% { transform: rotate(-10deg); }
+                          60% { transform: rotate(6deg); } 80% { transform: rotate(-4deg); } }
+@keyframes pulse-ring   { 0% { box-shadow: 0 0 0 0 rgba(var(--color-primary-rgb), .45); } 100% { box-shadow: 0 0 0 12px rgba(var(--color-primary-rgb), 0); } }
+@keyframes shimmer      { from { background-position: -400px 0; } to { background-position: 400px 0; } }
+@keyframes shake-x      { 0%,100% { transform: translateX(0); } 25% { transform: translateX(-6px); } 75% { transform: translateX(6px); } }
+
+.anim-fade-up  { animation: fade-up var(--duration-slow) var(--ease-out) both; }
+.anim-scale-in { animation: scale-in var(--duration-base) var(--ease-out) both; }
+.anim-shake    { animation: shake-x 300ms var(--ease-in-out); }
+
+/* Staggered cards on page load */
+.stagger > * { animation: fade-up var(--duration-slow) var(--ease-out) both; }
+.stagger > *:nth-child(2) { animation-delay: 40ms; }
+.stagger > *:nth-child(3) { animation-delay: 80ms; }
+.stagger > *:nth-child(4) { animation-delay: 120ms; }
+.stagger > *:nth-child(5) { animation-delay: 160ms; }
+.stagger > *:nth-child(n+6) { animation-delay: 200ms; }
+
+.skeleton {
+  background: linear-gradient(90deg, var(--bg-subtle) 0%, var(--color-gray-200) 50%, var(--bg-subtle) 100%);
+  background-size: 800px 100%;
+  animation: shimmer 1.2s linear infinite;
+  border-radius: var(--radius-sm);
+}
+
+/* =============================================================================
+   Additions – keyframes needed by components in §13, §14, §15, §16.2
+   ============================================================================= */
+@keyframes fade-in       { from { opacity: 0; } to { opacity: 1; } }
+@keyframes fade-out      { from { opacity: 1; } to { opacity: 0; } }
+@keyframes dropdown-in   { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: none; } }
+@keyframes toast-out     { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateX(24px); } }
+@keyframes toast-progress { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+@keyframes scale-out     { from { opacity: 1; transform: none; } to { opacity: 0; transform: scale(.96); } }
+@keyframes spin          { to { transform: rotate(360deg); } }
+
+.anim-fade-in  { animation: fade-in var(--duration-base) var(--ease-out) both; }
+.anim-pop      { animation: pop var(--duration-slow) var(--ease-spring) both; }
+
+/* Bell: shake when a new notification arrives (§14.1) */
+.is-shaking { animation: bell-shake 600ms var(--ease-in-out); transform-origin: 50% 10%; }
+
+/* Clock-in idle pulse (§16.2) – every 2.5 s, only before clock-in */
+@keyframes pulse-ring-idle { 0% { box-shadow: 0 0 0 0 rgba(var(--color-primary-rgb), .45); }
+                             48%, 100% { box-shadow: 0 0 0 12px rgba(var(--color-primary-rgb), 0); } }
+.anim-pulse-ring { animation: pulse-ring-idle 2.5s var(--ease-out) infinite; }

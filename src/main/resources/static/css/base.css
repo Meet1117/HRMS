@@ -1,0 +1,112 @@
+/* =============================================================================
+   base.css – body, typography, focus, scrollbar, reduced motion (§4, §16.3, §21).
+   Bootstrap's Reboot already provides the CSS reset.
+   ============================================================================= */
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background-color: var(--bg-app);
+  color: var(--text-body);
+  font-family: var(--font-sans);
+  font-size: var(--text-base);
+  line-height: var(--leading-base);
+  font-feature-settings: 'cv11', 'ss01';
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ---------- Typography (§4.2, §4.3) ---------- */
+h1, h2, h3, h4, h5, h6 {
+  margin: 0;
+  color: var(--text-primary);
+  font-weight: var(--weight-semibold);
+}
+h1 { font-size: var(--text-h1); line-height: var(--leading-h1); }
+h2 { font-size: var(--text-h2); line-height: var(--leading-h2); }
+h3 { font-size: var(--text-h3); line-height: var(--leading-lg); }
+
+p { margin: 0; }
+
+a {
+  color: var(--color-primary-600);
+  text-decoration: none;
+  transition: color var(--duration-instant) var(--ease-out);
+}
+a:hover { color: var(--color-primary-700); text-decoration: underline; }
+
+small { font-size: var(--text-xs); }
+
+code, kbd, .font-mono { font-family: var(--font-mono); }
+
+kbd {
+  padding: 0 var(--space-1);
+  border: var(--hairline) solid var(--border-color);
+  border-radius: var(--radius-sm);
+  background: var(--bg-subtle);
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+  box-shadow: none;
+}
+
+/* ---------- Icons (§7): Tabler outline, stroke 1.75, color inherits ---------- */
+.app-icon {
+  display: inline-block;
+  flex-shrink: 0;
+  width: var(--icon-sm);
+  height: var(--icon-sm);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  vertical-align: middle;
+}
+.app-icon--xs { width: var(--icon-xs); height: var(--icon-xs); }
+.app-icon--md { width: var(--icon-md); height: var(--icon-md); }
+.app-icon--lg { width: var(--icon-lg); height: var(--icon-lg); }
+.app-icon--xl { width: var(--icon-xl); height: var(--icon-xl); stroke-width: 1.5; }
+
+/* ---------- Focus: visible ring everywhere (§21) ---------- */
+:focus-visible {
+  outline: none;
+  box-shadow: var(--focus-ring);
+  border-radius: var(--radius-sm);
+}
+
+/* ---------- Skip link: first focusable element (§21) ---------- */
+.app-skip-link {
+  position: fixed;
+  top: var(--space-2);
+  left: var(--space-2);
+  z-index: var(--z-tooltip);
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-md);
+  background: var(--color-primary-600);
+  color: var(--text-on-accent);
+  font-weight: var(--weight-medium);
+  transform: translateY(-200%);
+  transition: transform var(--duration-fast) var(--ease-out);
+}
+.app-skip-link:focus { transform: none; color: var(--text-on-accent); text-decoration: none; }
+
+/* ---------- Scrollbar (subtle) ---------- */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-gray-300) transparent;
+}
+
+::selection { background: var(--color-primary-100); color: var(--text-primary); }
+
+/* ---------- Respect reduced motion (§16.3) ---------- */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

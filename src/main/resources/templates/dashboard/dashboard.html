@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <th:block th:replace="~{fragments/layout :: head}"></th:block>
+  <script th:src="@{/lib/bootstrap-5.3.9/js/bootstrap.bundle.min.js}" defer></script>
+  <script type="module" th:src="@{/js/core/app.js}"></script>
+</head>
+<body class="app">
+  <a class="app-skip-link" href="#page-content">Skip to content</a>
+  <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+  <div class="app-main">
+    <header th:replace="~{fragments/layout :: header}"></header>
+
+    <main class="app-content" id="page-content" tabindex="-1"
+          th:data-page-module="@{/js/pages/dashboard/dashboard.js}" th:data-nav="'dashboard'">
+      <header class="app-page-header">
+        <div>
+          <h1 class="app-page-header__title app-page-header__title--display" id="greeting">Welcome</h1>
+          <p class="app-page-header__subtitle">You have 2 pending tasks today.</p>
+        </div>
+        <p class="text-secondary-color fw-medium" id="today-date"></p>
+      </header>
+
+      <div class="app-alert mb-4" role="note">
+        <svg class="app-icon" aria-hidden="true"><use href="/icons/tabler-sprite.svg#info-circle"></use></svg>
+        <p>Preview: the numbers below are sample data. Sign-in is real; the menu and modules arrive in later steps.</p>
+      </div>
+
+      <section class="app-grid app-grid--4 stagger app-section" aria-label="Today at a glance">
+        <div class="app-stat-card">
+          <div class="app-stat-card__icon"><svg class="app-icon" aria-hidden="true"><use href="/icons/tabler-sprite.svg#users"></use></svg></div>
+          <p class="app-stat-card__label">Total Employees</p>
+          <p class="app-stat-card__value" data-count-up="213">0</p>
+          <p class="app-stat-card__meta"><span class="text-success">+6</span> joined this month</p>
+        </div>
+        <div class="app-stat-card">
+          <div class="app-stat-card__icon"><svg class="app-icon" aria-hidden="true"><use href="/icons/tabler-sprite.svg#fingerprint"></use></svg></div>
+          <p class="app-stat-card__label">Present Today</p>
+          <p class="app-stat-card__value" data-count-up="187">0</p>
+          <p class="app-stat-card__meta">88% attendance</p>
+        </div>
+        <div class="app-stat-card">
+          <div class="app-stat-card__icon"><svg class="app-icon" aria-hidden="true"><use href="/icons/tabler-sprite.svg#beach"></use></svg></div>
+          <p class="app-stat-card__label">On Leave Today</p>
+          <p class="app-stat-card__value" data-count-up="12">0</p>
+          <p class="app-stat-card__meta">3 returning tomorrow</p>
+        </div>
+        <div class="app-stat-card">
+          <div class="app-stat-card__icon"><svg class="app-icon" aria-hidden="true"><use href="/icons/tabler-sprite.svg#checkbox"></use></svg></div>
+          <p class="app-stat-card__label">Pending Approvals</p>
+          <p class="app-stat-card__value" data-count-up="5">0</p>
+          <p class="app-stat-card__meta">2 waiting since yesterday</p>
+        </div>
+      </section>
+
+      <section class="app-grid app-grid--2 stagger app-section" aria-label="Component demos">
+        <article class="app-card">
+          <div class="app-card__header">
+            <div>
+              <h2 class="app-card__title">Toast notifications</h2>
+              <p class="app-card__subtitle">Top-right, max 3, pause on hover. Errors stay until closed.</p>
+            </div>
+          </div>
+          <div class="cluster">
+            <button class="btn btn-secondary" type="button" data-toast="success">
+              <svg class="app-icon text-success" aria-hidden="true"><use href="/icons/tabler-sprite.svg#circle-check"></use></svg>Success
+            </button>
+            <button class="btn btn-secondary" type="button" data-toast="error">
+              <svg class="app-icon text-danger" aria-hidden="true"><use href="/icons/tabler-sprite.svg#circle-x"></use></svg>Error
+            </button>
+            <button class="btn btn-secondary" type="button" data-toast="warning">
+              <svg class="app-icon text-warning" aria-hidden="true"><use href="/icons/tabler-sprite.svg#alert-triangle"></use></svg>Warning
+            </button>
+            <button class="btn btn-secondary" type="button" data-toast="info">
+              <svg class="app-icon text-info" aria-hidden="true"><use href="/icons/tabler-sprite.svg#info-circle"></use></svg>Info
+            </button>
+          </div>
+        </article>
+
+        <article class="app-card">
+          <div class="app-card__header">
+            <div>
+              <h2 class="app-card__title">Confirm dialogs</h2>
+              <p class="app-card__subtitle">Esc or Cancel closes; focus stays inside the dialog.</p>
+            </div>
+          </div>
+          <div class="cluster">
+            <button class="btn btn-danger" type="button" data-confirm="reject">
+              <svg class="app-icon" aria-hidden="true"><use href="/icons/tabler-sprite.svg#x"></use></svg>Reject leave
+            </button>
+            <button class="btn btn-secondary" type="button" data-confirm="submit">Submit request</button>
+            <button class="btn btn-secondary" type="button" data-confirm="lock">
+              <svg class="app-icon" aria-hidden="true"><use href="/icons/tabler-sprite.svg#lock"></use></svg>Lock attendance
+            </button>
+          </div>
+        </article>
+
+        <article class="app-card">
+          <div class="app-card__header">
+            <div>
+              <h2 class="app-card__title">Status badges</h2>
+              <p class="app-card__subtitle">Same status → same color everywhere, always with text.</p>
+            </div>
+          </div>
+          <div class="cluster" id="badge-list"></div>
+        </article>
+
+        <article class="app-card">
+          <div class="app-card__header">
+            <div>
+              <h2 class="app-card__title">Leave balance</h2>
+              <p class="app-card__subtitle">Skeleton loading demo (sample data).</p>
+            </div>
+            <button class="btn btn-secondary btn-sm" type="button" id="reload-balance">
+              <svg class="app-icon" aria-hidden="true"><use href="/icons/tabler-sprite.svg#refresh"></use></svg>Reload
+            </button>
+          </div>
+          <div id="balance-body"></div>
+        </article>
+
+        <article class="app-card">
+          <div class="app-card__header">
+            <div>
+              <h2 class="app-card__title">Formats</h2>
+              <p class="app-card__subtitle">From format.js – IST and Indian number format.</p>
+            </div>
+          </div>
+          <dl class="app-desc-list" id="format-list"></dl>
+        </article>
+
+        <article class="app-card">
+          <div class="app-card__header">
+            <div>
+              <h2 class="app-card__title">API &amp; error format</h2>
+              <p class="app-card__subtitle">Calls an API that isn't built yet (Step 4) through api.js → 404 in the standard error format.</p>
+            </div>
+          </div>
+          <button class="btn btn-secondary" type="button" id="call-api">
+            <svg class="app-icon" aria-hidden="true"><use href="/icons/tabler-sprite.svg#api"></use></svg>Call GET /api/v1/employees
+          </button>
+          <pre class="mt-3 mb-0 text-sm font-mono text-body-color text-wrap" id="api-result" hidden></pre>
+        </article>
+
+        <article class="app-card">
+          <div id="empty-demo"></div>
+        </article>
+      </section>
+    </main>
+  </div>
+  <div th:replace="~{fragments/layout :: toastStack}"></div>
+</body>
+</html>

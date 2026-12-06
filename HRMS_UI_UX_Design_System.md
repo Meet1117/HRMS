@@ -1151,6 +1151,7 @@ Phase 1: Light mode (default). Dark mode prepared via tokens and enabled later t
 | Primary soft bg | `#EEF2FF` | `rgba(99,102,241,.15)` |
 
 - Implemented with `data-theme="dark"` on `<html>` + Bootstrap's `data-bs-theme="dark"`.
+- **Built (Dec 2026):** sun/moon toggle in the header (app pages) and in the brand row (sign-in pages). Choice saved in `localStorage` (`hrms.theme`), applied before first paint by `js/core/theme-init.js`; `js/core/theme.js` switches it with a circular View-Transition reveal from the button (instant when reduced motion is on). Dark values live in the `[data-theme="dark"]` block of `tokens.css` – the gray and primary ramps are re-mapped there, so components need no dark-specific CSS. Text on solid primary/danger fills uses `--text-on-accent`; overlays use `--bg-raised`.
 - **Never hard-code colors** – only tokens – so dark mode works automatically.
 
 ---
@@ -1483,7 +1484,7 @@ textarea.form-control { height: auto; min-height: 96px; }
 ```html
 <main class="app-content" id="page-content">
   <nav class="app-breadcrumb" aria-label="Breadcrumb">
-    <a href="/dashboard.html">Home</a><span>/</span><a href="/pages/leave/">Leave</a><span>/</span>
+    <a th:href="@{/dashboard}">Home</a><span>/</span><a th:href="@{/leave}">Leave</a><span>/</span>
     <span aria-current="page">Apply Leave</span>
   </nav>
 
@@ -1544,7 +1545,7 @@ import { toast } from '/js/core/ui.js';
 
 toast.success('Leave request submitted', {
   description: 'Neha Verma will review it soon.',
-  action: { label: 'View request', href: '/pages/leave/requests.html#123' }
+  action: { label: 'View request', href: '/leave/requests#123' }
 });
 
 toast.error("Couldn't save changes", { description: 'Attendance for March is locked.' });
@@ -1611,7 +1612,7 @@ export const toast = {
     </div>
     <div class="app-bell__tabs" role="tablist">…</div>
     <ul class="app-bell__list" id="notification-list"></ul>
-    <a class="app-bell__footer" href="/pages/notifications.html">View all notifications →</a>
+    <a class="app-bell__footer" th:href="@{/notifications}">View all notifications →</a>
   </div>
 </div>
 ```
@@ -1656,7 +1657,7 @@ createTable('#employee-table', {
     { title: '',           field: 'actions',     formatter: 'rowMenu', width: 56,
       actions: ['view', 'edit', 'deactivate'] },
   ],
-  emptyState: { icon: 'users', title: 'No employees yet', action: { label: 'Add Employee', href: 'form.html' } },
+  emptyState: { icon: 'users', title: 'No employees yet', action: { label: 'Add Employee', href: '/employees/new' } },
 });
 ```
 

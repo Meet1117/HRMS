@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+  <th:block th:replace="~{fragments/layout :: head}"></th:block>
+  <script th:src="@{/lib/bootstrap-5.3.9/js/bootstrap.bundle.min.js}" defer></script>
+  <script type="module" th:src="@{/js/core/app.js}"></script>
+</head>
+<body class="app">
+  <a class="app-skip-link" href="#page-content">Skip to content</a>
+  <aside th:replace="~{fragments/layout :: sidebar}"></aside>
+  <div class="app-main">
+    <header th:replace="~{fragments/layout :: header}"></header>
+
+    <main class="app-content" id="page-content" tabindex="-1"
+          th:data-page-module="@{/js/pages/settings/roles.js}" th:data-nav="'roles'">
+      <nav class="app-breadcrumb" aria-label="Breadcrumb">
+        <a th:href="@{/dashboard}">Home</a><span aria-hidden="true">/</span>
+        <span>Admin</span><span aria-hidden="true">/</span>
+        <span aria-current="page">Roles &amp; Permissions</span>
+      </nav>
+
+      <header class="app-page-header">
+        <div>
+          <h1 class="app-page-header__title">Roles &amp; Permissions</h1>
+          <p class="app-page-header__subtitle">Choose what each role can do. Everyone also has the Employee role, so its permissions add to every other role. Changes apply on each user's next click.</p>
+        </div>
+      </header>
+
+      <div class="app-grid app-grid--1-2" id="roles-layout">
+        <section class="app-card app-role-list" aria-label="Roles">
+          <h2 class="app-card__title mb-3">Roles</h2>
+          <div class="app-role-list__items" id="role-list" role="list"></div>
+        </section>
+
+        <section class="app-card" aria-labelledby="role-title">
+          <div class="app-card__header">
+            <div>
+              <h2 class="app-card__title" id="role-title">Permissions</h2>
+              <p class="app-card__subtitle" id="role-description"></p>
+            </div>
+            <span id="role-badge"></span>
+          </div>
+          <div class="app-alert mb-4" id="role-notice" role="note" hidden>
+            <svg class="app-icon" aria-hidden="true"><use href="/icons/tabler-sprite.svg#info-circle"></use></svg>
+            <p id="role-notice-text"></p>
+          </div>
+          <div id="permission-matrix"></div>
+
+          <div class="app-action-bar" id="action-bar" hidden>
+            <span class="app-action-bar__status"><span class="app-action-bar__dot" aria-hidden="true"></span>Unsaved changes</span>
+            <div class="app-action-bar__buttons">
+              <button class="btn btn-secondary" type="button" id="discard-btn">Discard</button>
+              <button class="btn btn-primary" type="button" id="save-btn">
+                <svg class="app-icon" aria-hidden="true"><use href="/icons/tabler-sprite.svg#check"></use></svg>Save Changes
+              </button>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <div th:replace="~{fragments/layout :: toastStack}"></div>
+</body>
+</html>
